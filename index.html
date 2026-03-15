@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RCA Eisenhower Matrix — Quality Infographic</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green:  #2D6A4F;
+    --green-l:#B7E4C7;
+    --green-m:#52B788;
+    --blue:   #1A3A5C;
+    --blue-l: #AED9E0;
+    --blue-m: #2196C4;
+    --amber:  #7B4F12;
+    --amber-l:#FFD166;
+    --amber-m:#F4A261;
+    --red:    #6B2737;
+    --red-l:  #FFBCBC;
+    --red-m:  #E05A6C;
+    --ink:    #12100E;
+    --paper:  #F7F4EF;
+    --mid:    #E8E3DA;
+    --muted:  #7A7470;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 48px 32px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    max-width: 1100px;
+    margin: 0 auto 40px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 24px;
+    padding-bottom: 28px;
+    border-bottom: 2.5px solid var(--ink);
+  }
+  .header-left { }
+  .kicker {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .main-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 7vw, 86px);
+    line-height: 0.92;
+    color: var(--ink);
+    letter-spacing: 0.01em;
+  }
+  .main-title span { color: var(--red-m); }
+  .subtitle {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 12px;
+    max-width: 480px;
+    line-height: 1.6;
+  }
+  .header-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+  }
+  .pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 100px;
+    border: 1.5px solid var(--ink);
+  }
+  .pill-q { background: var(--ink); color: var(--paper); }
+  .pill-f { background: transparent; color: var(--muted); border-color: var(--mid); }
+
+  /* ── AXIS LABELS ── */
+  .axis-wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    grid-template-rows: 44px 1fr;
+    gap: 0;
+  }
+  .axis-top-label {
+    grid-column: 2; grid-row: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+  }
+  .axis-top-label .ax-seg {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .axis-top-label .ax-divider {
+    width: 1px; height: 20px; background: var(--mid);
+  }
+  .axis-left-label {
+    grid-column: 1; grid-row: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+  }
+  .axis-left-label .ax-seg-v {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ax-vert {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .axis-left-label .ax-divider-v {
+    height: 1px; width: 20px; background: var(--mid);
+  }
+
+  /* ── MATRIX GRID ── */
+  .matrix {
+    grid-column: 2; grid-row: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 10px;
+  }
+
+  /* ── QUADRANT CARD ── */
+  .q-card {
+    border-radius: 4px;
+    padding: 28px 26px 24px;
+    position: relative;
+    overflow: hidden;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    animation: fadeUp 0.5s ease both;
+  }
+  .q-card:nth-child(1) { animation-delay: 0.05s; }
+  .q-card:nth-child(2) { animation-delay: 0.15s; }
+  .q-card:nth-child(3) { animation-delay: 0.25s; }
+  .q-card:nth-child(4) { animation-delay: 0.35s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Q colors */
+  .q-do   { background: var(--green);  color: #fff; }
+  .q-plan { background: var(--blue);   color: #fff; }
+  .q-del  { background: var(--amber-l);color: var(--ink); }
+  .q-elim { background: var(--red-l);  color: var(--ink); }
+
+  .q-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    line-height: 1;
+    opacity: 0.12;
+    position: absolute;
+    right: 18px;
+    top: 14px;
+    letter-spacing: -2px;
+    pointer-events: none;
+  }
+
+  .q-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.65;
+    margin-bottom: 6px;
+  }
+  .q-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 0.03em;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .q-do   .q-headline { color: var(--green-l); }
+  .q-plan .q-headline { color: var(--blue-l); }
+  .q-del  .q-headline { color: var(--amber); }
+  .q-elim .q-headline { color: var(--red); }
+
+  .q-verdict {
+    font-size: 11px;
+    opacity: 0.6;
+    margin-bottom: 18px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  .divider-line {
+    height: 1px;
+    background: currentColor;
+    opacity: 0.15;
+    margin-bottom: 16px;
+  }
+
+  .point-list { list-style: none; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+
+  .point-item { display: flex; gap: 10px; align-items: flex-start; }
+  .p-icon {
+    width: 20px; height: 20px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 600; flex-shrink: 0; margin-top: 1px;
+  }
+  .q-do   .p-icon { background: var(--green-m); color: #fff; }
+  .q-plan .p-icon { background: var(--blue-m);  color: #fff; }
+  .q-del  .p-icon { background: var(--amber-m); color: #fff; }
+  .q-elim .p-icon { background: var(--red-m);   color: #fff; }
+
+  .p-text { }
+  .p-label { font-size: 12px; font-weight: 600; line-height: 1.3; margin-bottom: 2px; }
+  .p-desc  { font-size: 11px; opacity: 0.65; line-height: 1.45; }
+
+  /* ── CENTER CROSS ── */
+  .center-cross {
+    position: absolute;
+    /* sits over the gap between the 4 cards */
+    pointer-events: none;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    max-width: 1100px;
+    margin: 32px auto 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .foot-card {
+    border: 1.5px solid var(--mid);
+    border-radius: 4px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .foot-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    line-height: 1;
+  }
+  .fc-green { color: var(--green-m); }
+  .fc-blue  { color: var(--blue-m); }
+  .fc-amber { color: var(--amber-m); }
+  .fc-red   { color: var(--red-m); }
+  .foot-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .foot-desc {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.45;
+    margin-top: 2px;
+  }
+
+  /* ── WATERMARK / BG ── */
+  body::before {
+    content: 'RCA';
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 400px;
+    color: var(--ink);
+    opacity: 0.025;
+    position: fixed;
+    bottom: -60px;
+    right: -40px;
+    pointer-events: none;
+    line-height: 1;
+    z-index: 0;
+    letter-spacing: -10px;
+  }
+  .axis-wrapper, .header, .footer { position: relative; z-index: 1; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <div class="kicker">Quality Function · Decision Framework</div>
+    <div class="main-title">ROOT CAUSE<br><span>ANALYSIS</span></div>
+    <div class="subtitle">A structured Eisenhower matrix mapping RCA activities into four action quadrants — what to act on, plan, delegate, and eliminate.</div>
+  </div>
+  <div class="header-right">
+    <div class="pill pill-q">Eisenhower Matrix</div>
+    <div class="pill pill-f">Quality Management</div>
+    <div class="pill pill-f">Process Improvement</div>
+  </div>
+</div>
+
+<!-- MATRIX -->
+<div class="axis-wrapper">
+
+  <!-- Top axis: Urgent / Not Urgent -->
+  <div style="grid-column:1;grid-row:1;"></div>
+  <div class="axis-top-label">
+    <div class="ax-seg">⬆ Urgent</div>
+    <div class="ax-divider"></div>
+    <div class="ax-seg">Not Urgent ⬇</div>
+  </div>
+
+  <!-- Left axis: Important / Not Important -->
+  <div class="axis-left-label">
+    <div class="ax-seg-v"><span class="ax-vert">Important ←</span></div>
+    <div class="ax-divider-v"></div>
+    <div class="ax-seg-v"><span class="ax-vert">← Not Important</span></div>
+  </div>
+
+  <!-- 4 Quadrant Cards -->
+  <div class="matrix">
+
+    <!-- Q1: DO NOW -->
+    <div class="q-card q-do">
+      <div class="q-number">1</div>
+      <div class="q-tag">Urgent · Important · Pros</div>
+      <div class="q-headline">Do It Now</div>
+      <div class="q-verdict">Immediate action required — critical RCA steps</div>
+      <div class="divider-line"></div>
+      <ul class="point-list">
+        <li class="point-item">
+          <div class="p-icon">→</div>
+          <div class="p-text">
+            <div class="p-label">Contain the defect immediately</div>
+            <div class="p-desc">Stop the process or isolate failure before it propagates downstream.</div>
+          </div>
+        </li>
+        <li class="point-item">
+          <div class="p-icon">→</div>
+          <div class="p-text">
+            <div class="p-label">Assemble the RCA team now</div>
+            <div class="p-desc">Cross-functional members while evidence and memory are still fresh.</div>
+          </div>
+        </li>
+        <li class="point-item">
+          <div class="p-icon">→</div>
+          <div class="p-text">
+            <div class="p-label">Preserve failure evidence</div>
+            <div class="p-desc">Secure samples, logs, and records before they are overwritten.</div>
+          </div>
+        </li>
+        <li class="point-item">
+          <div class="p-icon">→</div>
+          <div class="p-text">
+            <div class="p-label">Define the problem statement</div>
+            <div class="p-desc">Write a 5W1H statement so the investigation has clear scope and focus.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Q2: SCHEDULE / PLAN -->
+    <div class="q-card q-plan">
+      <div class="q-number">2</div>
+      <div class="q-tag">Not Urgent · Important · Pros</div>
+      <div class="q-headline">Schedule It</div>
+      <div class="q-verdict">Strategic tools — invest time here for lasting prevention</div>
+      <div class="divider-line"></div>
+      <ul class="point-list">
+        <li class="point-item">
+          <div class="p-icon">◷</div>
+          <div class="p-text">
+            <div class="p-label">Fishbone (Ishikawa) diagram</div>
+            <div class="p-desc">Explore all cause categories: Man, Machine, Method, Material, Environment.</div>
+          </div>
+        </li>
+        <li class="point-item">
+          <div class="p-icon">◷</div>
+          <div class="p-text">
+            <div class="p-label">Apply 5 Whys methodology</div>
+            <div class="p-desc">Iteratively drill from symptom to true root cause in structured sessions.</div>
+          </div>
+        </li>
+        <li class="point-item">
+          <div class="p-icon">◷</div>
+          <div class="p-text">
+            <div class="p-label">Develop a CAPA plan</div>
+            <div class="p-desc">Corrective & Preventive Action plan ensuring root cause won't recur.</div>
+          </div>
+        </li>
+        <li class="point-item">
+          <div class="p-icon">◷</div>
+          <div class="p-text">
+            <div class="p-label">Team training on RCA tools</div>
+            <div class="p-desc">Schedule workshops on fault tree analysis, Pareto charts, process mapping.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Q3: DELEGATE -->
+    <div class="q-card q-del">
+      <div class="q-number">3</div>
+      <div class="q-tag">Urgent · Not Important · Cons</div>
+      <div class="q-headline">Delegate</div>
+      <div class="q-verdict">Necessary tasks — but don't let them consume your core team</div>
+      <div class="divider-line"></div>
+      <ul class="point-list">
+        <li class="point-item">
+          <div class="p-icon">⚡</div>
+          <div class="p-text">
+            <div class="p-label">Data collection & logging</div>
+            <div class="p-desc">Assign team members to pull historical defect data and process logs.</div>
+          </div>
+        </li>
+        <li class="point-item">
+          <div class="p-icon">⚡</div>
+          <div class="p-text">
+            <div class="p-label">Stakeholder status reports</div>
+            <div class="p-desc">Delegate progress updates and reporting cadence to a coordinator.</div>
+          </div>
+        </li>
+        <li class="point-item">
+          <div class="p-icon">⚡</div>
+          <div class="p-text">
+            <div class="p-label">Re-testing & validation runs</div>
+            <div class="p-desc">Assign QC technicians to run verification tests under RCA team guidance.</div>
+          </div>
+        </li>
+        <li class="point-item">
+          <div class="p-icon">⚡</div>
+          <div class="p-text">
+            <div class="p-label">Documentation formatting</div>
+            <div class="p-desc">Let support staff format reports while engineers focus on analysis.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Q4: ELIMINATE -->
+    <div class="q-card q-elim">
+      <div class="q-number">4</div>
+      <div class="q-tag">Not Urgent · Not Important · Don'ts</div>
+      <div class="q-headline">Eliminate</div>
+      <div class="q-verdict">RCA anti-patterns — these kill investigations and guarantee recurrence</div>
+      <div class="divider-line"></div>
+      <ul class="point-list">
+        <li class="point-item">
+          <div class="p-icon">✕</div>
+          <div class="p-text">
+            <div class="p-label">Blaming individuals</div>
+            <div class="p-desc">Kills psychological safety. Root causes are systemic — never personal.</div>
+          </div>
+        </li>
+        <li class="point-item">
+          <div class="p-icon">✕</div>
+          <div class="p-text">
+            <div class="p-label">Jumping to solutions early</div>
+            <div class="p-desc">Proposing fixes before root cause is confirmed guarantees recurrence.</div>
+          </div>
+        </li>
+        <li class="point-item">
+          <div class="p-icon">✕</div>
+          <div class="p-text">
+            <div class="p-label">Analysing irrelevant data</div>
+            <div class="p-desc">Chasing noise and tangential metrics wastes critical investigation time.</div>
+          </div>
+        </li>
+        <li class="point-item">
+          <div class="p-icon">✕</div>
+          <div class="p-text">
+            <div class="p-label">Skipping fix verification</div>
+            <div class="p-desc">Implementing without verifying effectiveness invalidates the entire RCA.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+  </div><!-- /matrix -->
+</div><!-- /axis-wrapper -->
+
+<!-- FOOTER STATS -->
+<div class="footer">
+  <div class="foot-card">
+    <div class="foot-num fc-green">Q1</div>
+    <div class="foot-label">Do It Now</div>
+    <div class="foot-desc">4 urgent + important actions. Act within the first hour of a failure event.</div>
+  </div>
+  <div class="foot-card">
+    <div class="foot-num fc-blue">Q2</div>
+    <div class="foot-label">Schedule It</div>
+    <div class="foot-desc">4 strategic tools. Plan structured sessions — rushing these causes shallow analysis.</div>
+  </div>
+  <div class="foot-card">
+    <div class="foot-num fc-amber">Q3</div>
+    <div class="foot-label">Delegate</div>
+    <div class="foot-desc">4 support tasks. Free your core RCA team to focus on cause-finding.</div>
+  </div>
+  <div class="foot-card">
+    <div class="foot-num fc-red">Q4</div>
+    <div class="foot-label">Eliminate</div>
+    <div class="foot-desc">4 anti-patterns. These are the most common reasons RCA investigations fail.</div>
+  </div>
+</div>
+
+</body>
+</html>
